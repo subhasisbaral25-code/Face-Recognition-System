@@ -13,4 +13,4 @@ Important: Create a dataset folder in your main folder
   ```bash
   pip install opencv-contrib-python
   
-# For execution: python generate_dataset.py  
+For execution: python generate_dataset.py  
