@@ -14,3 +14,4 @@ Important: Create a dataset folder in your main folder
   pip install opencv-contrib-python
   
 For execution: python generate_dataset.py  
+For second person update id=2.
