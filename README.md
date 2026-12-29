@@ -48,3 +48,29 @@ python train_the_classifier.py
 ```
 
 This generates `classifier.xml` in your project root directory within a few seconds.
+
+## Part 3: Real-Time Face Recognition
+
+`detect_face.py` captures live video from the webcam, detects faces using the Haar Cascade classifier, and identifies known individuals using the trained LBPH model saved in `classifier.xml`.
+
+### How It Works
+1. **Load Models:** Loads `haarcascade_frontalface_default.xml` for face detection and reads the trained LBPH recognizer from `classifier.xml`.
+2. **Capture & Detect:** Reads frames from the default webcam (`cv2.VideoCapture(0)`), converts each frame to grayscale, and locates faces using `detectMultiScale` (`scaleFactor=1.1`, `minNeighbors=10`).
+3. **Predict & Calculate Confidence:** Crops each detected face, runs `clf.predict()`, draws a white bounding box around it, and converts the prediction distance to a percentage score with `int(100 * (1 - pred / 300))`.
+4. **Label Faces:** Displays the matched name above the bounding box when `confidence > 77` (`1` → `Subhasis`, `2` → `Ayush`); otherwise, labels the face as `UNKNOWN`.
+5. **Exit:** Press **Enter** (ASCII `13`) to close the `"Face Detection"` window and release the webcam.
+
+### Requirements
+
+```bash
+pip install opencv-contrib-python
+```
+
+### How to Run
+Make sure `haarcascade_frontalface_default.xml` and the generated `classifier.xml` (from Part 2) are in your project directory, then run:
+
+```bash
+python detect_face.py
+```
+
+> **Note:** Update the `cv2.CascadeClassifier(...)` file path in `detect_face.py` if running this project on a different machine or folder location.
