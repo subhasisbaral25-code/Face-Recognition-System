@@ -74,3 +74,34 @@ python detect_face.py
 ```
 
 > **Note:** Update the `cv2.CascadeClassifier(...)` file path in `detect_face.py` if running this project on a different machine or folder location.
+
+## Tkinter GUI Form
+
+This script builds a `500×500` desktop window titled **"Graphical User Interface"** using Python's built-in **Tkinter** library, demonstrating core form widgets positioned with absolute coordinates (`.place()`).
+
+### How It Works
+1. **Create Window:** Initializes the main Tkinter window (`tk.Tk()`), sets the title to `"Graphical User Interface"`, and fixes the size to `500x500`.
+2. **Text Inputs:** Adds `tk.Label` and `tk.Entry` pairs (`width=30`, `bd=5`) for **Name**, **Address**, and **Age**.
+3. **Dropdown Menu:** Uses `ttk.Combobox` for **Country** with options `("Nepal", "Russia", "India")`, defaulting to `"Nepal"` (`current(0)`).
+4. **Selection Controls:**
+   * **Hobbies:** Two `Checkbutton` widgets (`Playing`, `Studying`) linked to separate `IntVar()` variables (`var1`, `var2`).
+   * **Gender:** Three `tk.Radiobutton` widgets (`Male`, `Female`, `Other`) sharing a single `IntVar()` (`var`) with values `1`, `2`, and `3`.
+5. **Multi-Line & Numeric Inputs:** Adds a `scrolledtext.ScrolledText` box for **Comment** (pre-filled with `'write some comment'`) and a `tk.Spinbox` (`from_=0` to `100`) for **Percentage**.
+6. **Submit Action:** Displays an orange **Submit** button (`fg="red"`) that triggers `btn_clicked()`, opening a `messagebox.showinfo()` popup with `'You click Submit Button'`.
+
+### Requirements
+
+`tkinter`, `tkinter.ttk`, `tkinter.scrolledtext`, and `tkinter.messagebox` are included in Python's standard library on Windows—no extra `pip install` command is required.
+
+```bash
+python --version
+```
+
+### How to Run
+Replace `Tkinter_basic.py` with your actual script filename, then run:
+
+```bash
+python Tkinter_basic.py
+```
+
+> **Note:** Several labels, entry boxes, and selection widgets reuse variable names (`l1`, `t1`, `c1`, `r1`), and the commented lines show alternative `.grid()` and `.pack()` layouts. Give each input widget a unique variable name if you later want to read its value inside `btn_clicked()` using `.get()`.
