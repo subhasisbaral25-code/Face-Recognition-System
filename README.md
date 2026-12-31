@@ -105,3 +105,38 @@ python Tkinter_basic.py
 ```
 
 > **Note:** Several labels, entry boxes, and selection widgets reuse variable names (`l1`, `t1`, `c1`, `r1`), and the commented lines show alternative `.grid()` and `.pack()` layouts. Give each input widget a unique variable name if you later want to read its value inside `btn_clicked()` using `.get()`.
+
+## Part 4: Face Recognition System GUI
+
+This script combines **dataset generation**, **LBPH model training**, and **real-time face recognition** into a single `800×200` desktop application built with **Tkinter**, **OpenCV**, **Pillow**, and **NumPy**.
+
+### How It Works
+1. **User Input Form:** Displays labeled `tk.Entry` fields (`width=50`, `bd=5`) for **Name**, **Age**, and **Address**, arranged using `.grid()`.
+2. **Generate Dataset (`b3`):** Validates that all three fields are filled; captures up to `200` cropped grayscale face images (`200×200`) from the webcam using the Haar Cascade classifier and saves them as `dataset/user.<id>.<img_id>.jpg`. Press **Enter** (`13`) to stop early.
+3. **Training (`b1`):** Loads every image in `dataset/` in grayscale, extracts the numeric user ID from each filename, trains OpenCV's **LBPH Face Recognizer**, and writes the model to `classifier.xml`.
+4. **Detect Face (`b2`):** Reads `classifier.xml`, opens the webcam, detects faces, calculates confidence with `int(100 * (1 - pred / 300))`, and displays the matched name (`1` → `Subhasis`, `2` → `Ayush`) when `confidence > 77`, or `UNKNOWN` otherwise. Press **Enter** (`13`) to close the webcam window.
+5. **Exit (`b_exit`):** Prompts a confirmation dialog (`messagebox.askyesno`) and calls `window.destroy()` to close the application cleanly.
+
+### Button Layout
+All four action buttons sit on `row=4` with `padx=10, pady=10`:
+* **Training** (Indigo) — `column=0`
+* **Detect Face** (Green) — `column=1`
+* **Generate Dataset** (Orange) — `column=2`
+* **Exit** (Red) — `column=3`
+
+### Requirements
+
+```bash
+pip install opencv-contrib-python pillow numpy
+```
+
+*(Tkinter and `messagebox` are included with standard Python installations on Windows.)*
+
+### How to Run
+Make sure `haarcascade_frontalface_default.xml` and your `dataset/` folder are available at the configured paths, then replace `gui.py` with your actual filename and run:
+
+```bash
+python GUI_face_recognizer.py
+```
+
+> **Note:** Update the hardcoded `C:\Users\KIIT\Desktop\GITDEMO\Face-Recognition-System\...` paths in `train_classifier()`, `detect_face()`, and `generate_dataset()` if running this project from a different folder or machine.
