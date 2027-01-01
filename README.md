@@ -138,5 +138,3 @@ Make sure `haarcascade_frontalface_default.xml` and your `dataset/` folder are a
 ```bash
 python GUI_face_recognizer.py
 ```
-
-> **Note:** Update the hardcoded `C:\Users\KIIT\Desktop\GITDEMO\Face-Recognition-System\...` paths in `train_classifier()`, `detect_face()`, and `generate_dataset()` if running this project from a different folder or machine.
