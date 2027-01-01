@@ -27,7 +27,7 @@ t3=tk.Entry(window,width=50,bd=5)
 t3.grid(row=2,column=1)
 
 def train_classifier():
-    dataset_dir="C:/Users/KIIT/Desktop/GITDEMO/Face-Recognition-System/dataset"
+    dataset_dir="C:/Users/KIIT/OneDrive/Desktop/GitDemo/Face-Recognition-System/dataset"
 
     #giving each image a separate path 
     path=[os.path.join(dataset_dir,f) for f in os.listdir(dataset_dir)]
@@ -100,7 +100,7 @@ def detect_face():
     def recognize(img,clf,faceCascade):
         coords=draw_boundary(img,faceCascade,1.1,10,(255,255,255),"Face",clf)
         return img
-    faceCascade=cv2.CascadeClassifier(r"C:\Users\KIIT\Desktop\GITDEMO\Face-Recognition-System\haarcascade_frontalface_default.xml")
+    faceCascade=cv2.CascadeClassifier(r"C:\Users\KIIT\OneDrive\Desktop\GitDemo\Face-Recognition-System\haarcascade_frontalface_default.xml")
     clf=cv2.face.LBPHFaceRecognizer_create()                
     clf.read("classifier.xml")  
 
@@ -126,7 +126,7 @@ def generate_dataset():
     if(t1.get()=="" or t2.get()=="" or t3.get()==""):
        messagebox.showinfo('Result','Please provide complete details of the user')
     else:
-        face_classifier = cv2.CascadeClassifier(r"C:\Users\KIIT\Desktop\GITDEMO\Face-Recognition-System\haarcascade_frontalface_default.xml")
+        face_classifier = cv2.CascadeClassifier(r"C:\Users\KIIT\OneDrive\Desktop\GitDemo\Face-Recognition-System\haarcascade_frontalface_default.xml")
         
         if face_classifier.empty():
             print("Error: XML file not loaded!")
